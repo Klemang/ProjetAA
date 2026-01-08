@@ -14,6 +14,10 @@ public class Cellule<T> {
         return valeur;
     }
 
+    public void setValeur(T valeur) {
+        this.valeur = valeur;
+    }
+
     public void setSuivante(Cellule<T> suivante) {
         this.suivante = suivante;
     }
