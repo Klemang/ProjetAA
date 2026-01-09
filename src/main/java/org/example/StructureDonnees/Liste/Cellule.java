@@ -1,4 +1,4 @@
-package org.example.StructureDonnees;
+package org.example.StructureDonnees.Liste;
 
 public class Cellule<T> {
     private T valeur;

@@ -1,4 +1,4 @@
-package org.example.StructureDonnees;
+package org.example.StructureDonnees.Liste;
 
 public class Liste<T> {
 
@@ -67,6 +67,30 @@ public class Liste<T> {
             }
 
             return cpt;
+        }
+    }
+
+    public boolean isEmpty() {
+        return cellule == null;
+    }
+
+    public void remove(T valeur) {
+        if(cellule != null) {
+            Cellule<T> temp = cellule;
+
+            if(temp.getValeur() == valeur) {
+                cellule = cellule.getSuivante();
+            }
+            else {
+                while (temp.getSuivante() != null) {
+                    if (temp.getSuivante().getValeur() == valeur) {
+                        temp.setSuivante(temp.getSuivante().getSuivante());
+                        return;
+                    }
+
+                    temp = temp.getSuivante();
+                }
+            }
         }
     }
 }

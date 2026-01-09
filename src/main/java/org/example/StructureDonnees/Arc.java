@@ -1,4 +1,4 @@
-package org.example.Graphe;
+package org.example.StructureDonnees;
 
 public class Arc {
     private int numSommetDest;

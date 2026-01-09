@@ -1,8 +1,8 @@
 package org.example;
 
-import org.example.Graphe.Arc;
-import org.example.StructureDonnees.Cellule;
-import org.example.StructureDonnees.Liste;
+import org.example.StructureDonnees.Arc;
+import org.example.StructureDonnees.File.Element;
+import org.example.StructureDonnees.Liste.Liste;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -96,6 +96,7 @@ public class dijkstra_l {
         Liste<Integer> distances = new Liste<>();
         Liste<Boolean> visites = new Liste<>();
         Liste<Integer> predecesseur = new Liste<>();
+        org.example.StructureDonnees.File.File fap = new org.example.StructureDonnees.File.File();
 
         for (int i = 0; i < nbSommets; i++) {
             if (i == numSommetDepart) {
@@ -105,31 +106,27 @@ public class dijkstra_l {
             }
             visites.add(false);
             predecesseur.add(-1);
+
+            fap.add(new Element(i, distances.get(i)));
         }
 
 
         long start = System.nanoTime();
 
         // Algo
-        for (int i = 0; i < nbSommets; i++) {
+        while(!fap.isEmpty()) {
 
-            // Chercher la plus petite distance
-            int min = Integer.MAX_VALUE;
-            int numSommetMin = -1;
+            int numSommetMin = fap.pop().getId();
 
-            for (int j = 0; j < nbSommets; j++) {
-                if (!visites.get(j) && distances.get(j) < min) {
-                    min = distances.get(j);
-                    numSommetMin = j;
-                }
+
+            if (visites.get(numSommetMin)) {
+                continue;
             }
 
-            if(numSommetMin != -1) {
-                visites.set(numSommetMin, true);
-            }
+            visites.set(numSommetMin, true);
 
 
-            // Modification des didstances
+            // Modification des distances
             Liste<Arc> arcs = adjacences.get(numSommetMin);
 
             for (int k = 0; k < arcs.length(); k++) {
@@ -144,6 +141,8 @@ public class dijkstra_l {
 
                     distances.set(numSommet, distances.get(numSommetMin) + cout);
                     predecesseur.set(numSommet, numSommetMin);
+
+                    fap.add(new Element(numSommet, distances.get(numSommetMin) + cout));
                 }
             }
         }
