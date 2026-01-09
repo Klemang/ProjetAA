@@ -245,6 +245,8 @@ public class calculProvinces {
             resultat += "------------------------------------------\n";
         }
 
+        resultat += "\nTemps CPU : " + (end - start) + " ns";
+
 
 
         // Affichage
