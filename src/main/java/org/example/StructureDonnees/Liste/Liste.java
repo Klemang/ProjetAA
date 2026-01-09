@@ -1,10 +1,20 @@
 package org.example.StructureDonnees.Liste;
 
+/**
+ * Classe qui represente une strucutre de donnees de type Liste chainee.
+ *
+ * @param <T> le type des donnees contenues dans la liste
+ */
 public class Liste<T> {
 
+    /** La premiere cellule de la liste */
     private Cellule<T> cellule;
 
-
+    /**
+     * Methode pour ajouter une valeur dans la liste
+     *
+     * @param valeur la valeur a ajouter
+     */
     public void add(T valeur) {
         if(cellule == null) {
             cellule = new Cellule<>(valeur);
@@ -20,6 +30,12 @@ public class Liste<T> {
         }
     }
 
+    /**
+     * Methode pour modifier une valeur a un index precis de la liste
+     *
+     * @param pos l'index de la valeur a modifier
+     * @param valeur la nouvelle valeur
+     */
     public void set(int pos, T valeur) {
         if(cellule == null || pos >= this.length() || pos < 0) {
             throw new IndexOutOfBoundsException("Position trop élevée ou liste vide !");
@@ -35,6 +51,12 @@ public class Liste<T> {
         }
     }
 
+    /**
+     * Methode pour recuperer une valeur a un index de la liste
+     *
+     * @param pos index de la valeur a recuperer
+     * @return la valeur a l'index pos
+     */
     public T get(int pos) {
         if(cellule == null) {
             return null;
@@ -53,6 +75,11 @@ public class Liste<T> {
         }
     }
 
+    /**
+     * Methode qui renvoie la longueur de la liste
+     *
+     * @return le nombre de valeurs presentes dans la liste
+     */
     public int length() {
         if(cellule == null) {
             return 0;
@@ -70,10 +97,20 @@ public class Liste<T> {
         }
     }
 
+    /**
+     * Methode pour determiner si la liste est vide ou non
+     *
+     * @return retourne Vrai si la liste est vide, Faux sinon
+     */
     public boolean isEmpty() {
         return cellule == null;
     }
 
+    /**
+     * Methode pour retirer une valeur contenue dans la liste
+     *
+     * @param valeur la valeur a retirer (si elle est presente dans la liste)
+     */
     public void remove(T valeur) {
         if(cellule != null) {
             Cellule<T> temp = cellule;

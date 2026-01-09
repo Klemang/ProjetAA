@@ -11,7 +11,13 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.Scanner;
 
+/**
+ * Classe qui represente le troisieme programme du projet
+ *
+ * Ce programme effectue l'algorithme de Dijkstra qui simule le reseau routier d'un pays
+ */
 public class calculProvinces {
+
 
     private Liste<Integer> quantitesSommets;
     private Liste<Liste<Arc>> adjacences;
@@ -21,12 +27,26 @@ public class calculProvinces {
 
     private int nbSommets;
 
+    /**
+     * Constructeur
+     */
     public calculProvinces() {
         this.quantitesSommets = new Liste<>();
         this.adjacences = new Liste<>();
     }
 
 
+    /**
+     * Point d'entree du programme
+     *
+     * @param args les arguments necessaires au programme :
+     *                - 1er argument : l'emplacement du fichier texte dans lequel est contenue le graphe
+     *                - 2e argument : la distance maximale des provinces
+     *                - 3e argument : la population maximale d'une province
+     *                - 4e argument (facultatif) : l'emplacement du fichier texte dans lequel sera ecrit le resultat
+     *
+     * @throws IOException Erreur en cas de lecture/ecriture impossible
+     */
     public static void main(String[] args) throws IOException {
         if (args.length < 2) {
             System.out.println("Merci de saisir au minimum 3 arguments !");
@@ -52,6 +72,11 @@ public class calculProvinces {
     }
 
 
+    /**
+     * Methode pour recuperer le graphe depuis le fichier donne en parametre
+     *
+     * @param cheminFichier le chemin du fichier dans lequel est stocke le graphe
+     */
     public void chargerGraphe(String cheminFichier) {
         try {
             File fichier = new File(cheminFichier);
@@ -95,7 +120,12 @@ public class calculProvinces {
     }
 
 
-
+    /**
+     * Methode principale qui lance l'algorithme et affiche ou enregistre le resultat
+     *
+     * @param fichierSortie emplacment du fichier dans lequel sera ecrit le resultat. Si le parametre est null ou vide, le resultat sera affiche dans la console
+     * @throws IOException Erreur en cas d'ecriture impossible dans le fichier de sortie
+     */
     public void run(String fichierSortie) throws IOException {
         Liste<Province> provinces = new Liste<>();
 
@@ -236,4 +266,5 @@ public class calculProvinces {
         }
 
     }
+
 }

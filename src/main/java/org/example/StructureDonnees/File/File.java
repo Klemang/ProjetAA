@@ -2,11 +2,21 @@ package org.example.StructureDonnees.File;
 
 import org.example.StructureDonnees.Liste.Cellule;
 
+/**
+ * Classe qui represente une strucutre de donnees de type File a priorite.
+ * Plus la valeur de l'{@link Element} est petite est plus l'element sera au debut de la file.
+ */
 public class File {
 
+    /** Premiere cellule de la file */
     private Cellule<Element> cellule;
 
 
+    /**
+     * Methode pour ajouter un nouvel {@link Element} a la file
+     *
+     * @param valeur l'element a ajoute
+     */
     public void add(Element valeur) {
         if (cellule == null || valeur.getValeur() < cellule.getValeur().getValeur()) {
             Cellule<Element> cell = new Cellule<>(valeur);
@@ -27,6 +37,11 @@ public class File {
     }
 
 
+    /**
+     * Methode pour retirer le premier element de la file
+     *
+     * @return le premier element supprime
+     */
     public Element pop() {
         if (isEmpty()) return null;
 
@@ -35,18 +50,11 @@ public class File {
         return res.getValeur();
     }
 
-    public int length() {
-        if (cellule == null) return 0;
-
-        int cpt = 1;
-        Cellule<Element> temp = cellule;
-        while (temp.getSuivante() != null) {
-            temp = temp.getSuivante();
-            cpt++;
-        }
-        return cpt;
-    }
-
+    /**
+     * Methode pour determiner si la file est vide ou non
+     *
+     * @return retourne Vrai si la file est vide, Faux sinon
+     */
     public boolean isEmpty() {
         return cellule == null;
     }

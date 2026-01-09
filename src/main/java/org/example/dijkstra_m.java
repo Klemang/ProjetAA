@@ -9,6 +9,11 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.Scanner;
 
+/**
+ * Classe qui represente le deuxieme programme du projet
+ *
+ * Ce programme effectue l'algorithme de Dijkstra par matrice
+ */
 public class dijkstra_m {
 
     private Liste<Integer> quantitesSommets;
@@ -17,12 +22,26 @@ public class dijkstra_m {
     private int numSommetDepart;
     private int nbSommets;
 
+    /**
+     * Constructeur
+     */
     public dijkstra_m(int numSommetDepart) {
         this.quantitesSommets = new Liste<>();
         this.matriceCout = new Liste<>();
         this.numSommetDepart = numSommetDepart;
     }
 
+
+    /**
+     * Point d'entree du programme
+     *
+     * @param args les arguments necessaires au programme :
+     *                - 1er argument : l'emplacement du fichier texte dans lequel est contenue le graphe
+     *                - 2e argument : le sommet de depart utilise pour l'algorithme
+     *                - 3e argument (facultatif) : l'emplacement du fichier texte dans lequel sera ecrit le resultat
+     *
+     * @throws IOException Erreur en cas de lecture/ecriture impossible
+     */
     public static void main(String[] args) throws IOException {
         if (args.length < 2) {
             System.out.println("Merci de saisir au minimum 2 arguments !");
@@ -45,7 +64,11 @@ public class dijkstra_m {
     }
 
 
-
+    /**
+     * Methode pour recuperer le graphe depuis le fichier donne en parametre
+     *
+     * @param cheminFichier le chemin du fichier dans lequel est stocke le graphe
+     */
     public void chargerGraphe(String cheminFichier) {
         try {
             File fichier = new File(cheminFichier);
@@ -98,6 +121,12 @@ public class dijkstra_m {
     }
 
 
+    /**
+     * Methode principale qui lance l'algorithme et affiche ou enregistre le resultat
+     *
+     * @param fichierSortie emplacment du fichier dans lequel sera ecrit le resultat. Si le parametre est null ou vide, le resultat sera affiche dans la console
+     * @throws IOException Erreur en cas d'ecriture impossible dans le fichier de sortie
+     */
     public void run(String fichierSortie) throws IOException {
 
         // Initialisation distances et visites
