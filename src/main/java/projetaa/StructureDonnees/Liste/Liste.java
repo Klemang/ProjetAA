@@ -1,4 +1,4 @@
-package fr.projetaa.StructureDonnees.Liste;
+package projetaa.StructureDonnees.Liste;
 
 /**
  * Classe qui represente une strucutre de donnees de type Liste chainee.

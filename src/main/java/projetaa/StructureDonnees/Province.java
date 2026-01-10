@@ -1,7 +1,7 @@
-package fr.projetaa.StructureDonnees;
+package projetaa.StructureDonnees;
 
-import fr.projetaa.StructureDonnees.Liste.Liste;
-import fr.projetaa.calculProvinces;
+import projetaa.StructureDonnees.Liste.Liste;
+import projetaa.calculProvinces;
 
 /**
  * Classe qui represente une province, compose d'une capitale et de villes.

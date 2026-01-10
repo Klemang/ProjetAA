@@ -1,6 +1,6 @@
-package fr.projetaa.StructureDonnees.File;
+package projetaa.StructureDonnees.File;
 
-import fr.projetaa.StructureDonnees.Liste.Cellule;
+import projetaa.StructureDonnees.Liste.Cellule;
 
 /**
  * Classe qui represente une strucutre de donnees de type File a priorite.

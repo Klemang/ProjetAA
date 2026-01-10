@@ -1,6 +1,6 @@
-package fr.projetaa.StructureDonnees.Liste;
+package projetaa.StructureDonnees.Liste;
 
-import fr.projetaa.StructureDonnees.File.File;
+import projetaa.StructureDonnees.File.File;
 
 /**
  * Classe qui represente une cellule.

@@ -1,9 +1,9 @@
-package fr.projetaa;
+package projetaa;
 
-import fr.projetaa.StructureDonnees.Arc;
-import fr.projetaa.StructureDonnees.File.Element;
-import fr.projetaa.StructureDonnees.Liste.Liste;
-import fr.projetaa.StructureDonnees.Province;
+import projetaa.StructureDonnees.Arc;
+import projetaa.StructureDonnees.File.Element;
+import projetaa.StructureDonnees.Liste.Liste;
+import projetaa.StructureDonnees.Province;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -145,7 +145,7 @@ public class calculProvinces {
             // Initialisation distances et visites
             Liste<Integer> distances = new Liste<>();
             Liste<Boolean> visites = new Liste<>();
-            fr.projetaa.StructureDonnees.File.File fap = new fr.projetaa.StructureDonnees.File.File();
+            projetaa.StructureDonnees.File.File fap = new projetaa.StructureDonnees.File.File();
 
             for (int i = 0; i < nbSommets; i++) {
                 if (i == numSommetDepart) {
@@ -192,7 +192,7 @@ public class calculProvinces {
                 }
             }
 
-            fr.projetaa.StructureDonnees.File.File fileDist = new fr.projetaa.StructureDonnees.File.File();
+            projetaa.StructureDonnees.File.File fileDist = new projetaa.StructureDonnees.File.File();
             for(int l = 0; l < villesNonLiees.length(); l++) {
                 int numVille = villesNonLiees.get(l);
 
@@ -245,7 +245,7 @@ public class calculProvinces {
             resultat += "------------------------------------------\n";
         }
 
-        resultat += "\nTemps CPU : " + (end - start) + " ns";
+        resultat += "\nTemps CPU : " + (end - start) / 1000000.0 + " ms";
 
 
 

@@ -1,6 +1,6 @@
-package fr.projetaa.StructureDonnees;
+package projetaa.StructureDonnees;
 
-import fr.projetaa.dijkstra_l;
+import projetaa.dijkstra_l;
 
 /**
  * Classe qui represente un arc.

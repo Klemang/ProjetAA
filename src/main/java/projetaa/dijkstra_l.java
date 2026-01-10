@@ -1,7 +1,8 @@
-package fr.projetaa;
+package projetaa;
 
-import fr.projetaa.StructureDonnees.File.Element;
-import fr.projetaa.StructureDonnees.Liste.Liste;
+import projetaa.StructureDonnees.Arc;
+import projetaa.StructureDonnees.File.Element;
+import projetaa.StructureDonnees.Liste.Liste;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -10,14 +11,14 @@ import java.io.IOException;
 import java.util.Scanner;
 
 /**
- * Classe qui represente le deuxieme programme du projet
+ * Classe qui represente le premier programme du projet
  *
- * Ce programme effectue l'algorithme de Dijkstra par matrice
+ * Ce programme effectue l'algorithme de Dijkstra par liste d'adjacence
  */
-public class dijkstra_m {
+public class dijkstra_l {
 
     private Liste<Integer> quantitesSommets;
-    private Liste<Liste<Integer>> matriceCout;
+    private Liste<Liste<Arc>> adjacences;
 
     private int numSommetDepart;
     private int nbSommets;
@@ -25,9 +26,9 @@ public class dijkstra_m {
     /**
      * Constructeur
      */
-    public dijkstra_m(int numSommetDepart) {
+    public dijkstra_l(int numSommetDepart) {
         this.quantitesSommets = new Liste<>();
-        this.matriceCout = new Liste<>();
+        this.adjacences = new Liste<>();
         this.numSommetDepart = numSommetDepart;
     }
 
@@ -51,7 +52,7 @@ public class dijkstra_m {
         String fichierEntree = args[0];
         int numSommetDepart = Integer.parseInt(args[1]);
 
-        dijkstra_m algo = new dijkstra_m(numSommetDepart - 1);
+        dijkstra_l algo = new dijkstra_l(numSommetDepart - 1);
 
         algo.chargerGraphe(fichierEntree);
 
@@ -80,16 +81,7 @@ public class dijkstra_m {
             // Initialisation listes
             for (int i = 0; i < nbSommets; i++) {
                 this.quantitesSommets.add(0);
-                this.matriceCout.add(new Liste<>());
-
-                for(int j = 0; j < nbSommets; j++) {
-                    if(i == j) {
-                        this.matriceCout.get(i).add(0);
-                    }
-                    else {
-                        this.matriceCout.get(i).add(Integer.MAX_VALUE);
-                    }
-                }
+                this.adjacences.add(new Liste<>());
             }
 
             // Lecture du fichier
@@ -110,8 +102,8 @@ public class dijkstra_m {
 
                     int cout = sc.nextInt();
 
-                    this.matriceCout.get(numSommet-1).set(numSommetVoisin-1, cout);
-                    this.matriceCout.get(numSommetVoisin-1).set(numSommet-1, cout);
+                    this.adjacences.get(numSommet-1).add(new Arc(numSommetVoisin, cout));
+                    this.adjacences.get(numSommetVoisin-1).add(new Arc(numSommet, cout));
                 }
             }
             sc.close();
@@ -133,7 +125,7 @@ public class dijkstra_m {
         Liste<Integer> distances = new Liste<>();
         Liste<Boolean> visites = new Liste<>();
         Liste<Integer> predecesseur = new Liste<>();
-        fr.projetaa.StructureDonnees.File.File fap = new fr.projetaa.StructureDonnees.File.File();
+        projetaa.StructureDonnees.File.File fap = new projetaa.StructureDonnees.File.File();
 
         for (int i = 0; i < nbSommets; i++) {
             if (i == numSommetDepart) {
@@ -162,15 +154,17 @@ public class dijkstra_m {
 
             visites.set(numSommetMin, true);
 
+
             // Modification des distances
-            Liste<Integer> ligne = matriceCout.get(numSommetMin);
+            Liste<Arc> arcs = adjacences.get(numSommetMin);
 
-            for (int k = 0; k < ligne.length(); k++) {
-                int cout = ligne.get(k);
+            for (int k = 0; k < arcs.length(); k++) {
+                Arc arc = arcs.get(k);
 
-                int numSommet = k;
+                int numSommet = arc.getNumSommetDest() - 1;
+                int cout = arc.getCout();
 
-                if (cout != Integer.MAX_VALUE && !visites.get(numSommet)
+                if (!visites.get(numSommet)
                         && distances.get(numSommetMin) != Integer.MAX_VALUE
                         && distances.get(numSommetMin) + cout < distances.get(numSommet)) {
 
@@ -221,7 +215,7 @@ public class dijkstra_m {
                     + dist + "  | pred = " + pred + "\n";
         }
 
-        resultat += "\nTemps CPU : " + (end - start) + " ns";
+        resultat += "\nTemps CPU : " + (end - start)  / 1000000.0 + " ms";
 
 
 
