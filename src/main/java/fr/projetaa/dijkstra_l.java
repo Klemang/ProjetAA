@@ -1,8 +1,8 @@
-package org.example;
+package fr.projetaa;
 
-import org.example.StructureDonnees.Arc;
-import org.example.StructureDonnees.File.Element;
-import org.example.StructureDonnees.Liste.Liste;
+import fr.projetaa.StructureDonnees.Arc;
+import fr.projetaa.StructureDonnees.File.Element;
+import fr.projetaa.StructureDonnees.Liste.Liste;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -125,7 +125,7 @@ public class dijkstra_l {
         Liste<Integer> distances = new Liste<>();
         Liste<Boolean> visites = new Liste<>();
         Liste<Integer> predecesseur = new Liste<>();
-        org.example.StructureDonnees.File.File fap = new org.example.StructureDonnees.File.File();
+        fr.projetaa.StructureDonnees.File.File fap = new fr.projetaa.StructureDonnees.File.File();
 
         for (int i = 0; i < nbSommets; i++) {
             if (i == numSommetDepart) {

@@ -1,6 +1,6 @@
-package org.example.StructureDonnees.File;
+package fr.projetaa.StructureDonnees.File;
 
-import org.example.StructureDonnees.Liste.Cellule;
+import fr.projetaa.StructureDonnees.Liste.Cellule;
 
 /**
  * Classe qui represente une strucutre de donnees de type File a priorite.

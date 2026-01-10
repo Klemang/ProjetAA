@@ -1,10 +1,12 @@
-package org.example.StructureDonnees;
+package fr.projetaa.StructureDonnees;
+
+import fr.projetaa.dijkstra_l;
 
 /**
  * Classe qui represente un arc.
  * Utilisee notamment pour la liste d'adjacence du premier programme
  *
- * @see org.example.dijkstra_l
+ * @see dijkstra_l
  */
 public class Arc {
     /** Le numero du sommet de destination de l'arc */

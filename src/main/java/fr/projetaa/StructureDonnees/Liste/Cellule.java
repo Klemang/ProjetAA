@@ -1,8 +1,10 @@
-package org.example.StructureDonnees.Liste;
+package fr.projetaa.StructureDonnees.Liste;
+
+import fr.projetaa.StructureDonnees.File.File;
 
 /**
  * Classe qui represente une cellule.
- * Utilisee notamment pour le chainage des {@link Liste} et {@link org.example.StructureDonnees.File.File}.
+ * Utilisee notamment pour le chainage des {@link Liste} et {@link File}.
  *
  * @param <T> le type de la donnee stockee dans la cellule
  */

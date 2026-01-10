@@ -1,12 +1,13 @@
-package org.example.StructureDonnees;
+package fr.projetaa.StructureDonnees;
 
-import org.example.StructureDonnees.Liste.Liste;
+import fr.projetaa.StructureDonnees.Liste.Liste;
+import fr.projetaa.calculProvinces;
 
 /**
  * Classe qui represente une province, compose d'une capitale et de villes.
  * Utilisee notamment dans le troisieme programme
  *
- * @see org.example.calculProvinces
+ * @see calculProvinces
  */
 public class Province {
     /** Le numero du sommet qui est la capitale de la province */

@@ -1,9 +1,9 @@
-package org.example;
+package fr.projetaa;
 
-import org.example.StructureDonnees.Arc;
-import org.example.StructureDonnees.File.Element;
-import org.example.StructureDonnees.Liste.Liste;
-import org.example.StructureDonnees.Province;
+import fr.projetaa.StructureDonnees.Arc;
+import fr.projetaa.StructureDonnees.File.Element;
+import fr.projetaa.StructureDonnees.Liste.Liste;
+import fr.projetaa.StructureDonnees.Province;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -145,7 +145,7 @@ public class calculProvinces {
             // Initialisation distances et visites
             Liste<Integer> distances = new Liste<>();
             Liste<Boolean> visites = new Liste<>();
-            org.example.StructureDonnees.File.File fap = new org.example.StructureDonnees.File.File();
+            fr.projetaa.StructureDonnees.File.File fap = new fr.projetaa.StructureDonnees.File.File();
 
             for (int i = 0; i < nbSommets; i++) {
                 if (i == numSommetDepart) {
@@ -192,7 +192,7 @@ public class calculProvinces {
                 }
             }
 
-            org.example.StructureDonnees.File.File fileDist = new org.example.StructureDonnees.File.File();
+            fr.projetaa.StructureDonnees.File.File fileDist = new fr.projetaa.StructureDonnees.File.File();
             for(int l = 0; l < villesNonLiees.length(); l++) {
                 int numVille = villesNonLiees.get(l);
 

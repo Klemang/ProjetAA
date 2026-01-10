@@ -1,4 +1,4 @@
-package org.example.StructureDonnees.File;
+package fr.projetaa.StructureDonnees.File;
 
 /**
  * Classe qui represente un element compose d'un identifiant et d'une valeur
